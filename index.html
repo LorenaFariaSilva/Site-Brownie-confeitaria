@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BROWNIEÊ - Confeitaria Artesanal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS CSS ===== */
+        :root {
+            --primary: #8B4513; /* Marrom chocolate */
+            --secondary: #D2691E; /* Marrom claro */
+            --accent: #FF6B6B; /* Vermelho/destaque */
+            --light: #FFF8DC; /* Beige claro */
+            --light-bg: #F9F5F0; /* Fundo claro */
+            --dark: #3C2A21; /* Marrom escuro */
+            --text: #5D4037; /* Marrom texto */
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* ===== RESET E ESTILOS BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(139, 69, 19, 0.2);
+        }
+
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .preloader-text {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        /* Logo com imagem */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            border: 2px solid var(--light);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 0;
+            line-height: 1;
+        }
+
+        .logo-text p {
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            margin-bottom: 0;
+            text-transform: uppercase;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            font-size: 16px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: var(--light);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(255, 248, 220, 0.9), rgba(255, 248, 220, 0.9)), url('https://i.ibb.co/twLz3GWT/capa.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .badge {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--dark);
+        }
+
+        /* ===== SOBRE ===== */
+        .about {
+            background-color: var(--light-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-stats {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* ===== CARROSSEL DE PRODUTOS - CORRIGIDO ===== */
+        .carrossel-section {
+            position: relative;
+            padding: 80px 0;
+            background-color: var(--white);
+            overflow: hidden;
+        }
+
+        .carrossel-container {
+            position: relative;
+            width: 100%;
+            padding: 20px 0 60px;
+        }
+
+        .carrossel-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 0 40px;
+        }
+
+        /* Controles do carrossel - POSIÇÃO CORRETA */
+        .carrossel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 10;
+            padding: 0 10px;
+        }
+
+        .carrossel-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            pointer-events: all;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 11;
+        }
+
+        .carrossel-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .carrossel-btn-prev {
+            transform: translateX(-15px);
+        }
+
+        .carrossel-btn-next {
+            transform: translateX(15px);
+        }
+
+        /* Carrossel items */
+        .carrossel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            will-change: transform;
+            padding: 10px 0;
+        }
+
+        .carrossel-item {
+            flex: 0 0 auto;
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin: 0 10px;
+        }
+
+        .carrossel-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .carrossel-img {
+            height: 200px;
+            width: 100%;
+            background-color: var(--gray-light);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carrossel-content {
+            padding: 20px;
+        }
+
+        .carrossel-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            min-height: 60px;
+        }
+
+        .carrossel-content p {
+            color: var(--text);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        /* Bolinhas de navegação */
+        .carrossel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+        }
+
+        .carrossel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--light);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0;
+        }
+
+        .carrossel-dot.active {
+            background-color: var(--primary);
+            transform: scale(1.3);
+        }
+
+        .carrossel-dot:hover {
+            background-color: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        /* ===== GALERIA ===== */
+        .gallery {
+            background-color: var(--light-bg);
+            overflow: hidden;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ===== DEPOIMENTOS ===== */
+        .testimonials-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial {
+            min-width: 100%;
+            padding: 30px;
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .slider-btn {
+            background-color: var(--light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            background: linear-gradient(rgba(139, 69, 19, 0.9), rgba(139, 69, 19, 0.9)), url('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: var(--white);
+        }
+
+        .cta h2::after {
+            background-color: var(--white);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cta .btn {
+            background-color: var(--white);
+            color: var(--primary);
+            margin-top: 20px;
+        }
+
+        .cta .btn:hover {
+            background-color: var(--light);
+        }
+
+        /* ===== CONTATO ===== */
+        .contact {
+            background-color: var(--light-bg);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            background-color: var(--primary);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .newsletter {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 70px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .footer-logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid var(--light);
+            flex-shrink: 0;
+        }
+
+        .footer-logo-text h3 {
+            color: var(--white);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .footer-logo-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h4,
+        .footer-social h4,
+        .footer-contact h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* ===== INSTAGRAM FLOAT ===== */
+        .instagram-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #FFDC80);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(225, 48, 108, 0.3);
+            z-index: 99;
+            transition: all 0.3s;
+            text-decoration: none;
+            animation: pulse-instagram 2s infinite;
+        }
+
+        .instagram-float:hover {
+            background: linear-gradient(45deg, #E1306C, #C13584, #833AB4);
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-instagram {
+            0% { box-shadow: 0 5px 20px rgba(225, 48, 108, 0.3); }
+            50% { box-shadow: 0 5px 25px rgba(225, 48, 108, 0.5); }
+            100% { box-shadow: 0 5px 20px rgba(225, 48, 108, 0.3); }
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        
+        /* DESKTOP GRANDE (4 itens) */
+        @media (min-width: 1201px) {
+            .carrossel-item {
+                width: calc(25% - 20px);
+            }
+        }
+
+        /* DESKTOP MÉDIO (3 itens) */
+        @media (min-width: 993px) and (max-width: 1200px) {
+            .carrossel-item {
+                width: calc(33.333% - 20px);
+            }
+        }
+
+        /* DESKTOP PEQUENO/TABLET (2 itens) */
+        @media (min-width: 769px) and (max-width: 992px) {
+            .carrossel-item {
+                width: calc(50% - 20px);
+            }
+            
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* TABLET (2 itens) */
+        @media (min-width: 577px) and (max-width: 768px) {
+            .carrossel-item {
+                width: calc(50% - 20px);
+            }
+            
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .carrossel-controls {
+                display: none;
+            }
+            
+            .carrossel-wrapper {
+                padding: 0 20px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            /* HEADER MOBILE */
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                padding: 40px 20px;
+                box-shadow: var(--shadow);
+                transition: left 0.3s;
+                z-index: 999;
+                overflow-y: auto;
+            }
+            
+            .nav.active {
+                left: 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            
+            .nav-link {
+                font-size: 18px;
+                padding: 10px 0;
+            }
+            
+            .header-cta {
+                display: none;
+            }
+            
+            /* HERO MOBILE */
+            .hero {
+                padding: 150px 0 80px;
+                margin-top: 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            /* SOBRE MOBILE */
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .feature {
+                padding: 20px;
+            }
+            
+            /* CARROSSEL MOBILE (1 item) */
+            .carrossel-section {
+                padding: 60px 0;
+            }
+            
+            .carrossel-wrapper {
+                padding: 0 15px;
+                overflow: visible;
+            }
+            
+            .carrossel {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 10px 0;
+                transition: none;
+            }
+            
+            .carrossel::-webkit-scrollbar {
+                display: none;
+            }
+            
+            .carrossel-item {
+                width: 85vw;
+                min-width: 85vw;
+                margin: 0 15px;
+                scroll-snap-align: center;
+            }
+            
+            /* Esconder setas no mobile */
+            .carrossel-controls {
+                display: none;
+            }
+            
+            /* Aumentar bolinhas para mobile */
+            .carrossel-dots {
+                position: relative;
+                bottom: 0;
+                margin-top: 25px;
+            }
+            
+            .carrossel-dot {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .carrossel-dot.active {
+                transform: scale(1.4);
+            }
+            
+            /* Ajustar conteúdo do carrossel */
+            .carrossel-img {
+                height: 180px;
+            }
+            
+            .carrossel-content h3 {
+                font-size: 1.3rem;
+                min-height: auto;
+            }
+            
+            .carrossel-content p {
+                font-size: 0.95rem;
+                min-height: auto;
+            }
+            
+            /* GALERIA MOBILE */
+            .gallery-container {
+                display: flex;
+                overflow-x: auto;
+                gap: 15px;
+                padding-bottom: 10px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .gallery-container::-webkit-scrollbar {
+                display: none;
+            }
+            
+            .gallery-item {
+                min-width: 85%;
+                scroll-snap-align: center;
+                flex-shrink: 0;
+            }
+            
+            /* NEWSLETTER MOBILE */
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form .btn {
+                width: 100%;
+            }
+            
+            /* BOTÕES FLUTUANTES MOBILE */
+            .instagram-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            /* AJUSTES GERAIS */
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .cta .btn {
+                margin-top: 15px;
+            }
+        }
+
+        /* MOBILE PEQUENO */
+        @media (max-width: 576px) {
+            .carrossel-img {
+                height: 160px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 20px;
+            }
+            
+            .logo-text p {
+                font-size: 10px;
+            }
+            
+            .logo-img {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .stats-number {
+                font-size: 2.5rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .cta .btn {
+                margin-top: 10px;
+            }
+            
+            .gallery-item {
+                min-width: 90%;
+            }
+        }
+
+        /* MOBILE MUITO PEQUENO */
+        @media (max-width: 400px) {
+            .carrossel-img {
+                height: 150px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .gallery-item {
+                min-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-spinner"></div>
+            <div class="preloader-text">BROWNIEÊ</div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">B</div>
+                <div class="logo-text">
+                    <h1>BROWNIEÊ</h1>
+                    <p>Confeitaria Artesanal</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#produtos" class="nav-link">Produtos</a></li>
+                    <li><a href="#galeria" class="nav-link">Galeria</a></li>
+                    <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <a href="https://www.instagram.com/browniee_detalhe/" target="_blank" class="btn header-cta">Fazer Pedido</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <span class="badge">NOVIDADE</span>
+            <h1>BROWNIEÊ</h1>
+            <p>Brownies, trufas e tortinhas feitas com amor e ingredientes selecionados</p>
+            <a href="#produtos" class="btn">Conheça Nossos Sabores</a>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Feito com amor, servido com carinho</h2>
+                    <p>Desde 2020, a BROWNIEÊ cria sobremesas artesanais que encantam paladares exigentes. Cada receita é desenvolvida com ingredientes premium e muito carinho, garantindo qualidade excepcional em cada mordida.</p>
+                </div>
+                
+                <div class="about-stats">
+                    <div class="stats-number">2000+</div>
+                    <p>Clientes satisfeitos que voltam sempre para saborear nossas criações</p>
+                    <a href="https://www.instagram.com/browniee_detalhe/" target="_blank" class="btn">Faça Seu Pedido</a>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Feito com Amor</h3>
+                    <p>Cada produto é preparado com dedicação e carinho</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Ingredientes Premium</h3>
+                    <p>Selecionamos os melhores ingredientes do mercado</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Entrega Rápida</h3>
+                    <p>Produtos frescos entregues em até 24 horas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARROSSEL DE PRODUTOS -->
+    <section class="carrossel-section" id="produtos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Produtos</h2>
+                <p>Escolha entre nossas deliciosas opções</p>
+            </div>
+            
+            <div class="carrossel-container">
+                <div class="carrossel-wrapper">
+                    <!-- Controles do carrossel (apenas desktop) -->
+                    <div class="carrossel-controls">
+                        <button class="carrossel-btn carrossel-btn-prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <button class="carrossel-btn carrossel-btn-next">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Carrossel -->
+                    <div class="carrossel" id="carrossel">
+                        <!-- Produtos aqui (mesmo conteúdo) -->
+                        <!-- Produto 1 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/ksQTcfXy/produto1.png')"></div>
+                            <div class="carrossel-content">
+                                <h3>Brownie de Brigadeiro Clássico</h3>
+                                <p>O tradicional brownie com massa úmida e crosta crocante</p>
+                                <p class="price">R$ 9,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Produto 2 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/mVpLpSnB/produto2.png')"></div>
+                            <div class="carrossel-content">
+                                <h3>Brownie de Leite-Ninho</h3>
+                                <p>Brownie de chocolate com recheio cremoso de Leite-Ninho.</p>
+                                <p class="price">R$ 9,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Produto 3 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/SwLL5384/produto3.jpg')"></div>
+                            <div class="carrossel-content">
+                                <h3>Brownie Meio-a-Meio</h3>
+                                <p>O melhor dos dois mundos, em um brownie.</p>
+                                <p class="price">R$ 9,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Produto 4 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/zHL2Xzkm/trufa.jpg')"></div>
+                            <div class="carrossel-content">
+                                <h3>Trufa</h3>
+                                <p>Sabores: Morango, Uva, Paçoca, Maracúja, Ouro Branco, Sonho de Valsa</p>
+                                <p class="price">R$ 5,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Produto 5 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/WWN7W91d/bolo-de-chocolate.jpg')"></div>
+                            <div class="carrossel-content">
+                                <h3>Bolo Caseiro</h3>
+                                <p>Sabores: Chocolate, Fúba com/sem goiabada, Milho, Cenoura, Formigueiro, Mesclado, Limão</p>
+                                <p class="price">R$ 28,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Produto 6 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/d4NF4GKC/tortinha-de-morango.jpg')"></div>
+                            <div class="carrossel-content">
+                                <h3>Tortinha de Morango</h3>
+                                <p>Uma base delicada, recheio cremoso e morangos fresquinhos.</p>
+                                <p class="price">R$ 9,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Produto 7 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/nNFbHGpg/tortinha-de-lim-o.jpg')"></div>
+                            <div class="carrossel-content">
+                                <h3>Tortinha de Limão</h3>
+                                <p>Equilíbrio perfeito entre o doce e o azedinho, com um creme de limão suave e irresistível.</p>
+                                <p class="price">R$ 9,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Produto 8 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/Z6ZtbV2x/empadinha.jpg')"></div>
+                            <div class="carrossel-content">
+                                <h3>Empadinha</h3>
+                                <p>Massa amanteigada que desmancha, recheio cremoso e sabor caseiro que conquista no primeiro pedaço.</p>
+                                <p class="price">R$ 7,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Produto 9 -->
+                        <div class="carrossel-item">
+                            <div class="carrossel-img" style="background-image: url('https://i.ibb.co/xSqR1cmM/esfira.jpg')"></div>
+                            <div class="carrossel-content">
+                                <h3>Esfira</h3>
+                                <p>Massa macia, recheio bem temperado e aquele sabor quentinho que dá vontade de comer mais uma.</p>
+                                <p class="price">R$ 7,00</p>
+                                <button class="btn btn-sm instagram-item">
+                                    <i class="fab fa-instagram"></i> Pedir pelo Instagram
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bolinhas de navegação -->
+                <div class="carrossel-dots" id="carrosselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restante do código permanece igual (Galeria, Depoimentos, CTA, Contato, Footer) -->
+    <!-- GALERIA -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeria de Produtos</h2>
+                <p>Confira nossos deliciosos produtos</p>
+            </div>
+            
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/nNFbHGpg/tortinha-de-lim-o.jpg" alt="Brownies">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/N2dxFX5T/bolo-de-fuba.jpg" alt="Trufas">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/mVpLpSnB/produto2.png" alt="Tortinhas">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/zVdYbCF1/trufa-de-maracuja.jpg" alt="Confeitaria">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos clientes adoram</h2>
+                <p>O que dizem sobre nós</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <p class="testimonial-content">"Os brownies são simplesmente divinos! Textura perfeita e sabor inesquecível. Já virei cliente fiel!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>Maria Silva</h4>
+                            <p>@marita_browniee</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-content">"Melhor brownie que já comi! Cremoso por dentro, crocante por fora. Perfeição!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <h4>Pedro Lima</h4>
+                            <p>@pedro_amantechocolate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-content">"As trufas são incríveis! Presenteei minha esposa e ela amou. Qualidade excepcional."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">J</div>
+                        <div class="author-info">
+                            <h4>João Santos</h4>
+                            <p>@joao_doces</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="slider-btn" data-direction="prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn" data-direction="next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="pedido">
+        <div class="container">
+            <h2>Pronto para experimentar?</h2>
+            <p>Faça seu pedido agora pelo Instagram e receba em casa</p>
+            <a href="https://www.instagram.com/browniee_detalhe/" target="_blank" class="btn instagram-cta">
+                <i class="fab fa-instagram"></i> Chamar no Instagram
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="section-title">
+                <h2>Entre em Contato</h2>
+                <p>Tire suas dúvidas ou faça seu pedido</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Localização</h4>
+                            <p>Pinhais, PR</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Telefone</h4>
+                            <p> Nós chame no direct!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Horário</h4>
+                            <p>Seg - Sáb: 9h às 19h</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="newsletter">
+                    <h3>Receba Novidades</h3>
+                    <p>Cadastre-se e receba promoções exclusivas e lançamentos</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Seu e-mail" required>
+                        <button type="submit" class="btn">Cadastrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <div class="footer-logo-img">B</div>
+                    <div class="footer-logo-text">
+                        <h3>BROWNIEÊ</h3>
+                        <p>Confeitaria Artesanal</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#galeria">Galeria</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Siga-nos</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/browniee_detalhe/" target="_blank" class="instagram-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com/brownieeconfeitaria" target="_blank" class="facebook-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> Nós chame no direct!</p>
+                    <p><i class="fas fa-envelope"></i> contato@browniee.com.br</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Pinhais, PR</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© <span class="current-year">2025</span> BROWNIEÉ. Todos os direitos reservados.</p>
+                <p>Feito com ❤️ e muito chocolate!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÕES FLUTUANTES -->
+    <a href="https://www.instagram.com/browniee_detalhe/" target="_blank" class="instagram-float" id="instagramFloat">
+        <i class="fab fa-instagram"></i>
+    </a>
+    
+    <button class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- JAVASCRIPT CORRIGIDO -->
+    <script>
+        // PRELOADER
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.querySelector('.preloader').style.opacity = '0';
+                document.querySelector('.preloader').style.visibility = 'hidden';
+            }, 800);
+        });
+
+        // HEADER SCROLL
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            const backToTop = document.querySelector('.back-to-top');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+                backToTop.classList.add('visible');
+            } else {
+                header.classList.remove('scrolled');
+                backToTop.classList.remove('visible');
+            }
+            
+            // Ativar link ativo no menu
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // MENU MOBILE
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('mainNav');
+        
+        if (mobileMenuBtn && nav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Fechar menu ao clicar em um link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    nav.classList.remove('active');
+                    mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                    mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                });
+            });
+        }
+
+        // ===== CARROSSEL FUNCIONAL PARA TODOS OS DISPOSITIVOS =====
+        function initCarrossel() {
+            const carrossel = document.getElementById('carrossel');
+            const carrosselItems = document.querySelectorAll('.carrossel-item');
+            const prevBtn = document.querySelector('.carrossel-btn-prev');
+            const nextBtn = document.querySelector('.carrossel-btn-next');
+            const dotsContainer = document.getElementById('carrosselDots');
+            
+            if (!carrossel || carrosselItems.length === 0) return;
+            
+            let currentIndex = 0;
+            const totalItems = carrosselItems.length;
+            const isMobile = window.innerWidth <= 768;
+            
+            // Calcular quantos itens cabem na tela
+            function getItemsPerView() {
+                if (isMobile) return 1;
+                if (window.innerWidth <= 992) return 2;
+                if (window.innerWidth <= 1200) return 3;
+                return 4;
+            }
+            
+            // Criar bolinhas de navegação
+            function createDots() {
+                dotsContainer.innerHTML = '';
+                const itemsPerView = getItemsPerView();
+                const totalSlides = Math.ceil(totalItems / itemsPerView);
+                
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'carrossel-dot';
+                    if (i === 0) dot.classList.add('active');
+                    dot.setAttribute('data-index', i);
+                    dot.setAttribute('title', `Slide ${i + 1}`);
+                    dotsContainer.appendChild(dot);
+                    
+                    dot.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        goToSlide(index * itemsPerView);
+                    });
+                }
+            }
+            
+            // Mover para slide específico
+            function goToSlide(index) {
+                const itemsPerView = getItemsPerView();
+                const maxIndex = totalItems - itemsPerView;
+                
+                if (index < 0) index = 0;
+                if (index > maxIndex) index = maxIndex;
+                
+                currentIndex = index;
+                
+                if (isMobile) {
+                    // No mobile, usar scroll
+                    const itemWidth = carrosselItems[0].offsetWidth + 20;
+                    const scrollPosition = currentIndex * itemWidth;
+                    carrossel.scrollTo({
+                        left: scrollPosition,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    // No desktop, usar transform
+                    const translateX = -(currentIndex * (100 / itemsPerView));
+                    carrossel.style.transform = `translateX(${translateX}%)`;
+                }
+                
+                updateActiveDots();
+            }
+            
+            // Atualizar bolinhas ativas
+            function updateActiveDots() {
+                const itemsPerView = getItemsPerView();
+                const currentDot = Math.floor(currentIndex / itemsPerView);
+                const dots = document.querySelectorAll('.carrossel-dot');
+                
+                dots.forEach((dot, index) => {
+                    if (index === currentDot) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Próximo slide
+            function nextSlide() {
+                const itemsPerView = getItemsPerView();
+                const maxIndex = totalItems - itemsPerView;
+                
+                if (currentIndex >= maxIndex) {
+                    currentIndex = 0;
+                } else {
+                    currentIndex += itemsPerView;
+                }
+                
+                goToSlide(currentIndex);
+            }
+            
+            // Slide anterior
+            function prevSlide() {
+                const itemsPerView = getItemsPerView();
+                const maxIndex = totalItems - itemsPerView;
+                
+                if (currentIndex <= 0) {
+                    currentIndex = maxIndex;
+                } else {
+                    currentIndex -= itemsPerView;
+                }
+                
+                goToSlide(currentIndex);
+            }
+            
+            // Configurar botões
+            if (prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', prevSlide);
+                nextBtn.addEventListener('click', nextSlide);
+            }
+            
+            // Inicializar
+            createDots();
+            
+            // Atualizar no redimensionamento
+            window.addEventListener('resize', function() {
+                createDots();
+                goToSlide(0);
+            });
+            
+            // Carrossel automático (apenas desktop)
+            if (!isMobile) {
+                setInterval(nextSlide, 5000);
+            }
+            
+            // Swipe para mobile
+            if (isMobile) {
+                let touchStartX = 0;
+                let touchEndX = 0;
+                
+                carrossel.addEventListener('touchstart', function(e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                
+                carrossel.addEventListener('touchend', function(e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                }, { passive: true });
+                
+                function handleSwipe() {
+                    const swipeThreshold = 50;
+                    const difference = touchStartX - touchEndX;
+                    
+                    if (Math.abs(difference) > swipeThreshold) {
+                        if (difference > 0) {
+                            nextSlide();
+                        } else {
+                            prevSlide();
+                        }
+                    }
+                }
+            }
+        }
+
+        // Inicializar carrossel
+        document.addEventListener('DOMContentLoaded', initCarrossel);
+
+        // SLIDER DE DEPOIMENTOS (código mantido igual)
+        function initTestimonialsSlider() {
+            const testimonialSlider = document.querySelector('.testimonials-slider');
+            const testimonials = document.querySelectorAll('.testimonial');
+            const totalTestimonialSlides = testimonials.length;
+            
+            if (!testimonialSlider || totalTestimonialSlides === 0) return;
+            
+            let currentTestimonialSlide = 0;
+            
+            function showTestimonialSlide(index) {
+                if (index >= totalTestimonialSlides) currentTestimonialSlide = 0;
+                if (index < 0) currentTestimonialSlide = totalTestimonialSlides - 1;
+                
+                testimonialSlider.style.transform = `translateX(-${currentTestimonialSlide * 100}%)`;
+            }
+            
+            document.querySelectorAll('.slider-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const direction = this.getAttribute('data-direction');
+                    
+                    if (direction === 'next') {
+                        currentTestimonialSlide++;
+                    } else {
+                        currentTestimonialSlide--;
+                    }
+                    
+                    showTestimonialSlide(currentTestimonialSlide);
+                });
+            });
+            
+            setInterval(() => {
+                currentTestimonialSlide++;
+                showTestimonialSlide(currentTestimonialSlide);
+            }, 4000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', initTestimonialsSlider);
+
+        // Restante do JavaScript permanece igual...
+        // NEWSLETTER FORM
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                
+                if (!email || !email.includes('@')) {
+                    alert('Por favor, insira um e-mail válido.');
+                    return;
+                }
+                
+                const btn = this.querySelector('.btn');
+                const originalText = btn.textContent;
+                
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('🎉 Inscrição realizada com sucesso! Em breve você receberá nossas novidades.');
+                    newsletterForm.reset();
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            });
+        }
+
+        // ANIMAÇÃO CONTADOR
+        const statsNumber = document.querySelector('.stats-number');
+        if (statsNumber) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(statsNumber);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(statsNumber);
+        }
+        
+        function animateCounter(counter) {
+            const target = 2000;
+            const increment = target / 50;
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    counter.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    counter.textContent = Math.floor(current) + '+';
+                }
+            }, 30);
+        }
+
+        // ANO ATUAL
+        document.querySelector('.current-year').textContent = new Date().getFullYear();
+
+        // BACK TO TOP
+        document.querySelector('.back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // GALERIA LIGHTBOX
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.querySelector('img').getAttribute('src');
+                const imgAlt = this.querySelector('img').getAttribute('alt');
+                
+                const lightbox = document.createElement('div');
+                lightbox.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                    cursor: pointer;
+                `;
+                
+                lightbox.innerHTML = `
+                    <div style="position: relative; max-width: 90%; max-height: 90%;">
+                        <img src="${imgSrc}" alt="${imgAlt}" style="width: 100%; height: auto; border-radius: 10px;">
+                        <button style="position: absolute; top: -40px; right: 0; background: var(--accent); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 18px;">×</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(lightbox);
+                document.body.style.overflow = 'hidden';
+                
+                lightbox.addEventListener('click', function(e) {
+                    if (e.target === lightbox || e.target.tagName === 'BUTTON') {
+                        document.body.removeChild(lightbox);
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+                
+                document.addEventListener('keydown', function closeOnEsc(e) {
+                    if (e.key === 'Escape') {
+                        document.body.removeChild(lightbox);
+                        document.body.style.overflow = 'auto';
+                        document.removeEventListener('keydown', closeOnEsc);
+                    }
+                });
+            });
+        });
+
+        // ===== INSTAGRAM =====
+        const instagramURL = 'https://www.instagram.com/browniee_detalhe/';
+        
+        document.querySelectorAll('.instagram-item, .instagram-cta, .instagram-link, #instagramFloat').forEach(btn => {
+            if (btn.tagName === 'A') {
+                btn.href = instagramURL;
+            } else if (btn.tagName === 'BUTTON') {
+                btn.addEventListener('click', function() {
+                    window.open(instagramURL, '_blank');
+                });
+            }
+        });
+
+        console.log('Site BROWNIEÉ carregado com sucesso! 🍫');
+        console.log('Carrossel funcionando em todos os dispositivos ✅');
+    </script>
+</body>
+</html>
